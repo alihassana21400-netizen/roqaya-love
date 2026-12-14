@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى رُقيّة ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+background:linear-gradient(145deg,#240711,#650f2c,#19040c);
+color:#f8e7d0;font-family:Tahoma,sans-serif;
+display:flex;justify-content:center;align-items:center;
+text-align:center;overflow-x:hidden;padding:20px
+}
+.container{
+width:100%;max-width:480px;padding:35px 22px;
+border:1px solid #c9a45b;border-radius:25px;
+background:#1e050fcc;box-shadow:0 0 35px #b47b3b44
+}
+h1{color:#e6bd72;font-size:35px}
+.heart{font-size:48px;animation:beat 1s infinite}
+p{line-height:2.2;font-size:18px}
+button{
+background:linear-gradient(90deg,#bd8b43,#f1d49a);
+color:#350918;border:0;border-radius:30px;
+padding:15px 28px;font-size:17px;font-weight:bold
+}
+#letter{display:none;margin-top:25px;line-height:2.2;white-space:pre-wrap}
+@keyframes beat{50%{transform:scale(1.2)}}
+.floating{position:fixed;bottom:-30px;animation:rise 7s linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="heart">❤️</div>
+<h1>إلى رُقيّة</h1>
+<p>فيه رسالة صغيرة من قلبي ليكي...</p>
+<p>مستعدة تفتحيها؟ 🥰</p>
+<button onclick="openLetter()">افتحي رسالتي ❤️</button>
+<div id="letter">اكتب رسالتك هنا يا علي ❤️</div>
+<p style="color:#d9b46e">بكل الحب ❤️</p>
+</div>
+<script>
+function openLetter(){
+document.getElementById('letter').style.display='block';
+}
+function makeHeart(){
+const h=document.createElement('div');
+h.className='floating';
+h.textContent='❤️';
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(15+Math.random()*20)+'px';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+}
+setInterval(makeHeart,700);
+</script>
+</body>
+</html>
